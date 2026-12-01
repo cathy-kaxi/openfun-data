@@ -88,7 +88,7 @@ for col, val in REC.items():
         continue
     updates.append({"range": f"'{name}'!{col}{row_num}", "values": [[val]]})
 if not str(cell("Q")).strip():
-    updates.append({"range": f"'{name}'!Q{row_num}", "values": [[f"=IFERROR(O{row_num}/L{row_num},0)"]})
+    updates.append({"range": f"'{name}'!Q{row_num}", "values": [[f"=IFERROR(O{row_num}/L{row_num},0)"]]})
 
 svc.spreadsheets().values().batchUpdate(
     spreadsheetId=SPREADSHEET_ID,
